@@ -456,7 +456,7 @@ export default function App() {
   );
 
   return (
-    <div className="fixed inset-0 h-[100dvh] w-full flex flex-col overflow-hidden dsm-ambient-bg text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="fixed inset-0 w-full flex flex-col overflow-hidden dsm-ambient-bg text-slate-900 dark:text-slate-100 transition-colors duration-200">
       {/* Top Bar */}
       <header className="shrink-0 z-30 bg-white/80 dark:bg-[#070812]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] pt-[env(safe-area-inset-top)]">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
@@ -1055,10 +1055,10 @@ export default function App() {
         </main>
       </div>
 
-      {/* Floating Glass Mobile Bottom Dock (flex footer — zero content bleed below bar) */}
+      {/* Floating Glass Mobile Bottom Dock (flex footer — seated at true bottom edge) */}
       <nav
         aria-label="Mobil menü"
-        className="lg:hidden shrink-0 z-40 px-3 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))]"
+        className="lg:hidden shrink-0 z-40 px-3 pt-1.5 pb-[max(10px,calc(env(safe-area-inset-bottom)-12px))]"
       >
         <div
           className={`max-w-md mx-auto rounded-[28px] bg-white/[0.84] dark:bg-[rgba(24,37,56,0.76)] backdrop-blur-[26px] backdrop-saturate-[160%] border border-slate-900/10 dark:border-white/[0.18] shadow-[0_12px_30px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.16)] px-1.5 py-1.5 grid items-center ${
