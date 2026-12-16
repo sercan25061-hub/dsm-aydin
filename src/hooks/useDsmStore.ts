@@ -402,7 +402,7 @@ export function useDsmStore(): DsmStore {
     }
     localStorage.setItem('dsm_theme', mode);
     const meta = document.getElementById('meta-theme-color');
-    if (meta) meta.setAttribute('content', mode === 'dark' ? '#070812' : '#F3F5FA');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#162233' : '#E8F1FA');
   }, []);
 
   useEffect(() => {

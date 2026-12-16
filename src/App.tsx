@@ -33,6 +33,7 @@ import {
 } from './components/Modals';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ProjectsView } from './components/ProjectsView';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { RecordsView } from './components/RecordsView';
 import { TimerLogsModal } from './components/TimerLogsModal';
 import { TimerView } from './components/TimerView';
@@ -179,12 +180,7 @@ export default function App() {
     }
   }, [store.isAdmin, store.isOperator, activeTab]);
 
-  useEffect(() => {
-    const fav = document.getElementById('app-favicon') as HTMLLinkElement | null;
-    if (fav) fav.href = AJ_LOGO_DATA_URI;
-    const apple = document.getElementById('app-apple-icon') as HTMLLinkElement | null;
-    if (apple) apple.href = AJ_LOGO_DATA_URI;
-  }, []);
+  // Preserve static PNG icons (/icon.png and /apple-touch-icon.png) for PWA & iOS Safari compliance
 
   // Non-admin open / leave / presence telemetry
   useEffect(() => {
@@ -702,6 +698,9 @@ export default function App() {
               </button>
             )}
 
+            {/* In-App PWA Install Button (auto-hides in standalone mode) */}
+            <PWAInstallButton onInstalled={() => store.notify('Uygulama ana ekrana eklendi')} />
+
             {/* Web Push Bell Button */}
             <button
               type="button"
@@ -715,7 +714,7 @@ export default function App() {
             >
               <Bell className="w-4 h-4" />
               {pushOn && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#10D98B] ring-2 ring-white dark:ring-[#070812]" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#10D98B] ring-2 ring-white dark:ring-[#162233]" />
               )}
             </button>
 
@@ -1062,7 +1061,7 @@ export default function App() {
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom)+8px)] pt-1 pointer-events-none"
       >
         <div
-          className={`pointer-events-auto max-w-md mx-auto rounded-[28px] bg-white/92 dark:bg-[#0D1A2E]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/[0.12] shadow-lg dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)] px-1.5 py-1.5 grid items-center ${
+          className={`pointer-events-auto max-w-md mx-auto rounded-[28px] bg-white/[0.84] dark:bg-[rgba(24,37,56,0.76)] backdrop-blur-[26px] backdrop-saturate-[160%] border border-slate-900/10 dark:border-white/[0.18] shadow-[0_12px_30px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.16)] px-1.5 py-1.5 grid items-center ${
             mobileTabs.length === 5
               ? 'grid-cols-5'
               : mobileTabs.length === 4
