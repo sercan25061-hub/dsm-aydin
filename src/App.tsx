@@ -161,7 +161,7 @@ export default function App() {
   const mobileTabs: TabId[] = useMemo(
     () =>
       store.isAdmin || store.isOperator
-        ? ['dashboard', 'live', 'daily', 'records', 'degisim']
+        ? ['dashboard', 'projects', 'daily', 'records', 'degisim']
         : isClientLock
           ? ['dashboard', 'records']
           : ['dashboard', 'live', 'records', 'degisim'],
@@ -596,12 +596,12 @@ export default function App() {
                           type="button"
                           onClick={() => {
                             setAdminMenuOpen(false);
-                            handleNavigate('projects');
+                            handleNavigate('live');
                           }}
                           className="w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.08] flex items-center gap-2 cursor-pointer"
                         >
-                          <FolderKanban className="w-3.5 h-3.5 text-[#3B82F6]" />
-                          <span>Projeler</span>
+                          <Activity className="w-3.5 h-3.5 text-sky-400" />
+                          <span>Canlı Monitör (MX4)</span>
                         </button>
                         <button
                           type="button"
@@ -1056,13 +1056,13 @@ export default function App() {
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Floating Glass Mobile Bottom Dock (Matches IMG_7471) */}
       <nav
         aria-label="Mobil menü"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 dark:bg-[#0B0D18]/92 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom)+8px)] pt-1 pointer-events-none"
       >
         <div
-          className={`grid items-center ${
+          className={`pointer-events-auto max-w-md mx-auto rounded-[28px] bg-white/92 dark:bg-[#0D1A2E]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/[0.12] shadow-lg dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)] px-1.5 py-1.5 grid items-center ${
             mobileTabs.length === 5
               ? 'grid-cols-5'
               : mobileTabs.length === 4
@@ -1081,16 +1081,22 @@ export default function App() {
                 key={id}
                 type="button"
                 onClick={() => handleNavigate(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 py-2.5 px-1 min-h-[58px] transition-colors cursor-pointer ${
+                className={`relative flex flex-col items-center justify-center gap-1 py-1.5 px-1 min-h-[54px] rounded-2xl transition-colors cursor-pointer ${
                   active
                     ? 'text-[#2563EB] dark:text-[#60A5FA]'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] rounded-full bg-[#3B82F6]" />
+                  <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-6 h-[2.5px] rounded-full bg-[#38BDF8]" />
                 )}
-                <Icon className="w-5 h-5" />
+                <span
+                  className={`flex items-center justify-center w-11 h-7 rounded-full transition-colors ${
+                    active ? 'bg-[#3B82F6]/15 dark:bg-[#38BDF8]/18' : ''
+                  }`}
+                >
+                  <Icon className="w-[19px] h-[19px]" />
+                </span>
                 <span className="text-[10.5px] font-semibold tracking-tight leading-none whitespace-nowrap">
                   {item.shortLabel}
                 </span>

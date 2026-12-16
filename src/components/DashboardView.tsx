@@ -3,8 +3,8 @@ import {
   AlertTriangle,
   ArrowRight,
   CalendarClock,
+  ChevronsUpDown,
   FileDown,
-  FolderCheck,
   Gauge,
   Image as ImageIcon,
   MapPin,
@@ -175,47 +175,124 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* Centered Hero Counter */}
-      <section className="text-center pt-1 pb-2 space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/70 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.09] text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-          <FolderCheck className="w-3.5 h-3.5 text-[#10D98B]" />
-          <span>
-            {completedProjectCount}/{projects.length} proje tamamlandı
-            {totalCompletedMeters > 0
-              ? ` · ${totalCompletedMeters.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} m`
-              : ''}
-          </span>
-        </div>
-
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-            Tamamlanan Toplam Kuyu
-          </p>
-          <button
-            type="button"
-            onClick={() => onNavigate('projects')}
-            className="mt-1 inline-flex items-baseline gap-2 cursor-pointer group focus-visible:outline-none"
-          >
-            <span className="font-mono text-5xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums group-hover:text-[#3B82F6] transition-colors">
-              {totalCompleted.toLocaleString('tr-TR')}
-            </span>
-            {todayWells > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-[#10D98B] tabular-nums">
-                +{todayWells} bugün
+      {/* Oceanic Glass Hero Card (Matches user's preferred mobile layout) */}
+      <section className="max-w-5xl mx-auto rounded-[28px] border border-slate-200/90 dark:border-white/[0.11] bg-gradient-to-br from-white via-slate-50 to-blue-50/70 dark:from-[#1B355C]/65 dark:via-[#112340]/75 dark:to-[#0C182E]/85 backdrop-blur-xl shadow-sm dark:shadow-[0_18px_48px_rgba(3,10,24,0.55),inset_0_1px_0_rgba(255,255,255,0.09)] px-5 py-5 sm:px-6 sm:py-6 space-y-4">
+        {/* Top Row: Total Completed Wells + Right Active Ring */}
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-300/75">
+              Tamamlanan Toplam Kuyu
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('projects')}
+              className="mt-1 inline-flex items-baseline gap-2.5 cursor-pointer group focus-visible:outline-none text-left"
+            >
+              <span className="font-mono text-5xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white tabular-nums leading-none group-hover:text-[#38BDF8] transition-colors">
+                {totalCompleted.toLocaleString('tr-TR')}
               </span>
-            )}
-          </button>
+              {todayWells > 0 && (
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-[#10D98B] tabular-nums">
+                  +{todayWells} bugün
+                </span>
+              )}
+            </button>
+            <p className="mt-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/80 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 tabular-nums">
+              <strong className="font-bold text-slate-900 dark:text-white">
+                {completedProjectCount}
+              </strong>
+              <span>Proje Tamamlandı</span>
+              <span className="opacity-50">·</span>
+              <strong className="font-bold text-slate-900 dark:text-white">
+                {projects.length}
+              </strong>
+              <span>Toplam</span>
+              {totalCompletedMeters > 0 && (
+                <>
+                  <span className="opacity-50">·</span>
+                  <strong className="font-bold text-slate-900 dark:text-white font-mono">
+                    {totalCompletedMeters.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} m
+                  </strong>
+                </>
+              )}
+            </p>
+          </div>
+
+          {/* Right Circular Progress Ring (%XX AKTİF) */}
+          {activeProject && activeStats && (
+            <button
+              type="button"
+              onClick={() => onOpenDetail(activeProject.id)}
+              title={`${activeProject.company} — %${activeStats.pct} tamamlandı`}
+              className="relative w-[82px] h-[82px] sm:w-[90px] sm:h-[90px] shrink-0 flex items-center justify-center cursor-pointer group focus-visible:outline-none"
+            >
+              <svg viewBox="0 0 88 88" className="w-full h-full -rotate-90">
+                <circle
+                  cx="44"
+                  cy="44"
+                  r="36"
+                  fill="none"
+                  className="stroke-slate-200 dark:stroke-white/[0.12]"
+                  strokeWidth="6.5"
+                />
+                <circle
+                  cx="44"
+                  cy="44"
+                  r="36"
+                  fill="none"
+                  stroke="#38BDF8"
+                  strokeWidth="6.5"
+                  strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 36}
+                  strokeDashoffset={2 * Math.PI * 36 * (1 - activeStats.pct / 100)}
+                  className="transition-all duration-500"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center leading-tight">
+                <span className="font-mono text-base sm:text-lg font-extrabold text-[#0284C7] dark:text-[#38BDF8] tabular-nums">
+                  %{activeStats.pct}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300/75 mt-0.5">
+                  Aktif
+                </span>
+              </div>
+            </button>
+          )}
         </div>
 
-        {/* Quick Action Row */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+        {/* Centered Pill Project Selector inside Hero */}
+        {activeProject && projects.length > 0 && (
+          <div className="flex justify-center">
+            <div className="relative inline-flex items-center max-w-full">
+              <select
+                value={activeProject.id}
+                onChange={(e) => setSelectedActiveProjectId(Number(e.target.value) || null)}
+                aria-label="Aktif projeyi değiştir"
+                className="appearance-none rounded-full border border-slate-200 dark:border-white/[0.16] bg-white/95 dark:bg-[#1B3154]/80 hover:bg-white dark:hover:bg-[#223C66]/90 pl-5 pr-10 py-2.5 min-h-[42px] text-[13.5px] font-bold text-slate-900 dark:text-white max-w-[290px] sm:max-w-[380px] truncate focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/60 cursor-pointer shadow-xs"
+              >
+                {projects
+                  .slice()
+                  .reverse()
+                  .map((p) => (
+                    <option key={p.id} value={p.id} className="text-slate-900 bg-white">
+                      {formatProjectOptionLabel(p)}
+                    </option>
+                  ))}
+              </select>
+              <ChevronsUpDown className="w-4 h-4 text-slate-500 dark:text-slate-300 pointer-events-none absolute right-3.5" />
+            </div>
+          </div>
+        )}
+
+        {/* Primary Action Row (Hızlı Giriş + Akşam Raporu) */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           {isAdmin && (
             <button
               type="button"
               onClick={onOpenQuickEntry}
-              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-xs font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-[#070812] transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full text-[13px] font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-[#0B1324] transition-colors cursor-pointer whitespace-nowrap shadow-sm"
             >
-              <Zap className="w-3.5 h-3.5 text-amber-400 dark:text-amber-500" />
+              <Zap className="w-4 h-4 text-blue-400 dark:text-blue-600" />
               <span>Hızlı Giriş</span>
             </button>
           )}
@@ -223,12 +300,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenReport(undefined, 'daily')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold bg-white/90 hover:bg-white dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/[0.1] text-slate-800 dark:text-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full text-[13px] font-semibold bg-white/90 hover:bg-white dark:bg-white/[0.09] dark:hover:bg-white/[0.15] border border-slate-200 dark:border-white/[0.14] text-slate-800 dark:text-white transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Moon className="w-3.5 h-3.5 text-[#C8A45D]" />
+            <Moon className="w-4 h-4 text-[#C8A45D]" />
             <span>Akşam Raporu</span>
           </button>
+        </div>
 
+        {/* Live Field Action Row (Canlı Kronometre + Canlı Monitör MX4) */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           {activeProject && onOpenTimer && (
             (() => {
               const lv =
@@ -245,10 +325,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         : activeProject.id
                     )
                   }
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full text-[13px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                     lv
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-[#10D98B]'
-                      : 'bg-[#3B82F6]/12 border-[#3B82F6]/30 text-[#2563EB] dark:text-[#60A5FA] hover:bg-[#3B82F6]/20'
+                      ? 'bg-emerald-500/18 border-emerald-400/45 text-emerald-700 dark:text-[#10D98B]'
+                      : 'bg-[#2563EB]/12 dark:bg-[#2563EB]/25 border-[#3B82F6]/35 dark:border-[#60A5FA]/35 text-[#2563EB] dark:text-[#7DD3FC] hover:bg-[#2563EB]/20 dark:hover:bg-[#2563EB]/35'
                   }`}
                 >
                   {lv ? (
@@ -269,29 +349,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('live')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full text-xs font-bold bg-slate-900 hover:bg-slate-800 dark:bg-sky-500/15 dark:hover:bg-sky-500/25 border border-slate-900 dark:border-sky-400/35 text-white dark:text-sky-300 transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full text-[13px] font-bold bg-sky-500/12 dark:bg-sky-400/15 hover:bg-sky-500/20 dark:hover:bg-sky-400/25 border border-sky-500/35 dark:border-sky-400/40 text-sky-700 dark:text-sky-300 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Radio className="w-3.5 h-3.5" />
+            <Radio className="w-4 h-4" />
             <span>Canlı Monitör (MX4)</span>
           </button>
-
-          {activeProject && projects.length > 1 && (
-            <select
-              value={activeProject.id}
-              onChange={(e) => setSelectedActiveProjectId(Number(e.target.value) || null)}
-              aria-label="Aktif projeyi değiştir"
-              className="rounded-full border border-slate-200 dark:border-white/[0.12] bg-white/95 dark:bg-[#101322]/90 px-3.5 py-2 min-h-[40px] text-xs font-semibold text-slate-900 dark:text-white max-w-[200px] sm:max-w-[240px] truncate focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60 cursor-pointer"
-            >
-              {projects
-                .slice()
-                .reverse()
-                .map((p) => (
-                  <option key={p.id} value={p.id} className="text-slate-900 bg-white">
-                    {formatProjectOptionLabel(p)}
-                  </option>
-                ))}
-            </select>
-          )}
         </div>
       </section>
 
