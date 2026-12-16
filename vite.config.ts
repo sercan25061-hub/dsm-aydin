@@ -28,7 +28,7 @@ export default defineConfig(() => {
           name: 'DSM — Aydın Jeoteknik',
           short_name: 'AJ DSM',
           description:
-            'Aydın Jeoteknik Deep Soil Mixing (DSM) saha kuyu, çimento silosu, canlı monitör, günlük kayıt ve makine bakım takip sistemi.',
+            'Aydın Jeoteknik Deep Soil Mixing (DSM) saha kuyu, çimento silosu, günlük kayıt ve makine bakım takip sistemi.',
           theme_color: '#162233',
           background_color: '#162233',
           display: 'standalone',

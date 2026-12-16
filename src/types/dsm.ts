@@ -123,8 +123,7 @@ export type TabId =
   | 'records'
   | 'compare'
   | 'degisim'
-  | 'timer'
-  | 'live';
+  | 'timer';
 
 export type UserRole = 'guest' | 'operator' | 'admin';
 

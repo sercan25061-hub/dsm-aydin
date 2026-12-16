@@ -9,7 +9,6 @@ import {
   Image as ImageIcon,
   MapPin,
   Moon,
-  Radio,
   Share2,
   Zap,
 } from 'lucide-react';
@@ -307,10 +306,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </button>
         </div>
 
-        {/* Live Field Action Row (Canlı Kronometre + Canlı Monitör MX4) */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
-          {activeProject && onOpenTimer && (
-            (() => {
+        {/* Live Field Action Row (Canlı Kronometre) */}
+        {activeProject && onOpenTimer && (
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {(() => {
               const lv =
                 store.liveTimer &&
                 store.liveTimer.active &&
@@ -343,18 +342,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </span>
                 </button>
               );
-            })()
-          )}
-
-          <button
-            type="button"
-            onClick={() => onNavigate('live')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[42px] rounded-full text-[13px] font-bold bg-sky-500/12 dark:bg-sky-400/15 hover:bg-sky-500/20 dark:hover:bg-sky-400/25 border border-sky-500/35 dark:border-sky-400/40 text-sky-700 dark:text-sky-300 transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <Radio className="w-4 h-4" />
-            <span>Canlı Monitör (MX4)</span>
-          </button>
-        </div>
+            })()}
+          </div>
+        )}
       </section>
 
       {/* Maintenance Alerts (Tinted Glass Cards with Pill CTA) */}

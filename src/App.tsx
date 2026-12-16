@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AJ_LOGO_DATA_URI } from './assets/ajLogoData';
 import {
-  Activity,
   AlertTriangle,
   BarChart3,
   Bell,
@@ -22,7 +21,6 @@ import { AccessLogsModal } from './components/AccessLogsModal';
 import { CompareView } from './components/CompareView';
 import { DailyEntryView } from './components/DailyEntryView';
 import { DashboardView } from './components/DashboardView';
-import { JeanLutzMonitorView } from './components/JeanLutzMonitorView';
 import { MaintenanceView } from './components/MaintenanceView';
 import {
   AuthModal,
@@ -60,7 +58,6 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'dashboard', label: 'Özet', shortLabel: 'Özet', icon: LayoutDashboard },
-  { id: 'live', label: 'Canlı Monitör', shortLabel: 'Monitör', icon: Activity },
   { id: 'projects', label: 'Projeler', shortLabel: 'Projeler', icon: FolderKanban },
   { id: 'daily', label: 'Veri Giriş', shortLabel: 'Veri Giriş', icon: Plus },
   { id: 'records', label: 'Kayıtlar', shortLabel: 'Kayıtlar', icon: ClipboardList },
@@ -151,7 +148,6 @@ export default function App() {
           : NAV_ITEMS.filter(
               (t) =>
                 t.id === 'dashboard' ||
-                t.id === 'live' ||
                 t.id === 'records' ||
                 t.id === 'degisim' ||
                 t.id === 'compare'
@@ -165,7 +161,7 @@ export default function App() {
         ? ['dashboard', 'projects', 'daily', 'records', 'degisim']
         : isClientLock
           ? ['dashboard', 'records']
-          : ['dashboard', 'live', 'records', 'degisim'],
+          : ['dashboard', 'records', 'degisim'],
     [store.isAdmin, store.isOperator, isClientLock]
   );
 
@@ -587,17 +583,6 @@ export default function App() {
                               {store.timerLogs.length}
                             </span>
                           )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAdminMenuOpen(false);
-                            handleNavigate('live');
-                          }}
-                          className="w-full px-3 py-2.5 rounded-xl text-left text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.08] flex items-center gap-2 cursor-pointer"
-                        >
-                          <Activity className="w-3.5 h-3.5 text-sky-400" />
-                          <span>Canlı Monitör (MX4)</span>
                         </button>
                         <button
                           type="button"
@@ -1049,8 +1034,6 @@ export default function App() {
                 onBack={() => handleNavigate('dashboard')}
               />
             )}
-
-            {activeTab === 'live' && <JeanLutzMonitorView store={store} />}
           </div>
         </main>
       </div>
