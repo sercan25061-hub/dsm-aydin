@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" id="meta-theme-color" content="#070812" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AJ DSM" />
+    <link
+      rel="icon"
+      type="image/jpeg"
+      id="app-favicon"
+      href="/assets/aistudio/Ekran_Resmi_2026-03-14_00.21.49_2_9d1ed309.jpg"
+    />
+    <link
+      rel="apple-touch-icon"
+      id="app-apple-icon"
+      href="/assets/aistudio/Ekran_Resmi_2026-03-14_00.21.49_2_9d1ed309.jpg"
+    />
+    <title>DSM — Aydın Jeoteknik</title>
+    <meta
+      name="description"
+      content="Aydın Jeoteknik Deep Soil Mixing (DSM) saha kuyu, çimento silosu, günlük kayıt ve makine bakım takip sistemi."
+    />
+    <meta property="og:title" content="DSM — Aydın Jeoteknik" />
+    <meta
+      property="og:description"
+      content="Aydın Jeoteknik Deep Soil Mixing (DSM) saha kuyu, çimento silosu, günlük kayıt ve makine bakım takip sistemi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('dsm_theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#070812' : '#F3F5FA');
+        } catch (e) {}
+
+        var preventZoom = function (e) {
+          e.preventDefault();
+        };
+        document.addEventListener('gesturestart', preventZoom, { passive: false });
+        document.addEventListener('gesturechange', preventZoom, { passive: false });
+        document.addEventListener('gestureend', preventZoom, { passive: false });
+        document.addEventListener(
+          'touchmove',
+          function (e) {
+            if (e.touches && e.touches.length > 1) {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+        document.addEventListener(
+          'wheel',
+          function (e) {
+            if (e.ctrlKey) {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F3F5FA] text-[#0B0F1E] dark:bg-[#070812] dark:text-[#F4F6FB] antialiased selection:bg-[#3B82F6] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
