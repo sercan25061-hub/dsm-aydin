@@ -881,7 +881,7 @@ export default function App() {
         {/* Main Viewport */}
         <main
           ref={mainRef}
-          className="flex-1 min-w-0 min-h-0 overflow-y-auto overscroll-y-contain px-4 sm:px-6 py-5 pb-24 lg:pb-8"
+          className="flex-1 min-w-0 min-h-0 overflow-y-auto overscroll-y-contain px-4 sm:px-6 py-5 pb-4 lg:pb-8"
         >
           {/* Evening Reminder (Admin only) */}
           {showEveningReminder && (
@@ -1055,13 +1055,13 @@ export default function App() {
         </main>
       </div>
 
-      {/* Floating Glass Mobile Bottom Dock (Matches IMG_7471) */}
+      {/* Floating Glass Mobile Bottom Dock (flex footer — zero content bleed below bar) */}
       <nav
         aria-label="Mobil menü"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom)+8px)] pt-1 pointer-events-none"
+        className="lg:hidden shrink-0 z-40 px-3 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))]"
       >
         <div
-          className={`pointer-events-auto max-w-md mx-auto rounded-[28px] bg-white/[0.84] dark:bg-[rgba(24,37,56,0.76)] backdrop-blur-[26px] backdrop-saturate-[160%] border border-slate-900/10 dark:border-white/[0.18] shadow-[0_12px_30px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.16)] px-1.5 py-1.5 grid items-center ${
+          className={`max-w-md mx-auto rounded-[28px] bg-white/[0.84] dark:bg-[rgba(24,37,56,0.76)] backdrop-blur-[26px] backdrop-saturate-[160%] border border-slate-900/10 dark:border-white/[0.18] shadow-[0_12px_30px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.16)] px-1.5 py-1.5 grid items-center ${
             mobileTabs.length === 5
               ? 'grid-cols-5'
               : mobileTabs.length === 4
