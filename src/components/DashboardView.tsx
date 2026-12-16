@@ -645,6 +645,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               forecast={activeStats.siloForecast}
               variance={activeStats.cementVariance}
               theme={theme}
+              isAdmin={isAdmin}
             />
 
             <div className="flex flex-wrap items-center gap-2 px-1">
