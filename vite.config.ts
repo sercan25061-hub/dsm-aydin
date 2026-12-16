@@ -24,7 +24,7 @@ export default defineConfig(() => {
           'push-sw.js',
         ],
         manifest: {
-          id: '/',
+          id: './',
           name: 'DSM — Aydın Jeoteknik',
           short_name: 'AJ DSM',
           description:
@@ -32,23 +32,23 @@ export default defineConfig(() => {
           theme_color: '#162233',
           background_color: '#162233',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: './',
+          scope: './',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -57,6 +57,7 @@ export default defineConfig(() => {
         },
         workbox: {
           importScripts: ['./push-sw.js'],
+          navigateFallback: 'index.html',
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['assets/aistudio/**', 'github-index.html', 'simulasyon.html'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
